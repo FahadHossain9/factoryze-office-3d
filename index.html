@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factoryze Office - 3D Space Plan</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20 3 37 12 20 21 3 12Z M3 12v16l17 9V21m0 16 17-9V12M3 20l17 9 9-5M12 17v16"/></svg></div>
+  <div><h1>Factoryze Office <span>- 3D Space Plan</span></h1><p>Interactive 3D model + 4-wall room views</p></div>
+  <button id="theme" class="square"></button>
+</header>
+<nav aria-label="Space plan sections" class="scroll"></nav>
+<main>
+<section id="model">
+  <div id="stage">
+    <div id="scene"></div>
+    <div id="markers"></div>
+    <div id="views" class="float scroll"></div>
+    <div id="compass" aria-hidden="true"><b>N</b><i></i></div>
+    <div id="tools" class="float"></div>
+    <div id="help" class="float">Drag to orbit <b>·</b> Right-drag to pan <b>·</b> Scroll to zoom</div>
+    <div id="loading" class="float" role="status">Loading office model<progress max="1"></progress></div>
+    <div id="fallback" hidden><img src="./assets/overview/02_isometric_cutaway.jpg" alt="Office isometric cutaway"><div class="float"><span></span> <button>Retry</button></div></div>
+  </div>
+  <div id="layers" class="rail scroll"></div>
+  <div id="switcher" class="rail scroll"></div>
+  <div id="legend"></div>
+</section>
+<section id="gallery" hidden><h2></h2><div class="grid"></div></section>
+<section class="summary"><h2>Model inventory</h2><div id="totals"></div>
+<p>8 meeting chairs + 14 work chairs · 8 existing tables + 2 new from the same vendor · 3 magenta cable runs from the MikroTik router on the 75″ wall · DB breaker box, switchboards and sockets</p></section>
+</main>
+<footer>Factoryze Office 3D model - v8 layout + ceiling fans. For internal discussion.</footer>
+<dialog id="drawer" aria-labelledby="roomName">
+  <div class="drawerHead"><div><h2 id="roomName"></h2><p id="size"></p></div><button class="square close" aria-label="Close room"></button></div>
+  <div class="inside"><div class="grid"></div><h3>Model inventory</h3><ul></ul></div>
+</dialog>
+<dialog id="lightbox" aria-label="Image viewer">
+  <button class="square close" aria-label="Close image"></button>
+  <button class="square prev" aria-label="Previous image"></button>
+  <img alt=""><button class="square next" aria-label="Next image"></button><p aria-live="polite"></p>
+</dialog>
+</body></html>
